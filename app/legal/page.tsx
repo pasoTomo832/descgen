@@ -17,22 +17,40 @@ export default function CommercialDisclosurePage() {
     <LegalPage title={title}>
       <section>
         <h2>Service and Contact</h2>
-        <p>descgen is developed by BlackTomato.</p>
-        <p>Contact <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> for support.</p>
-        {/* Confirm the seller information and any request-based disclosure process before publication. */}
+        <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
+          <dt>Service Name</dt>
+          <dd>descgen</dd>
+          <dt>Developer</dt>
+          <dd>BlackTomato</dd>
+          <dt>Contact Email</dt>
+          <dd className="break-all"><a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a></dd>
+        </dl>
+        <p className="mt-3">
+          The seller&apos;s legal name, business address, and telephone number will be provided
+          without delay upon request. Please send requests to{" "}
+          <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
+        </p>
       </section>
       <section>
         <h2>Price and Billing</h2>
         <p>
           Pro costs {PRO_MONTHLY_PRICE} USD per month after a seven-day free trial. When live billing
           is enabled, the first charge occurs when the trial ends unless canceled before then.
-          The subscription automatically renews monthly until canceled. Stripe processes card
-          payments and displays the amount and billing terms before subscription.
+          The subscription automatically renews monthly until canceled. Stripe displays the
+          amount and billing terms before subscription.
         </p>
+      </section>
+      <section>
+        <h2>Payment Method</h2>
+        <p>Credit card payments are processed through Stripe.</p>
       </section>
       <section>
         <h2>Delivery</h2>
         <p>descgen is a web service. Pro access begins once the trial or subscription is confirmed.</p>
+      </section>
+      <section>
+        <h2>Special Conditions</h2>
+        <p>None.</p>
       </section>
       <section>
         <h2>Cancellation and Refunds</h2>
