@@ -54,6 +54,11 @@ export async function POST(request: Request) {
     p_template_id: templateId,
     p_product_name: product.productName,
     p_result: result,
+    p_features: product.features,
+    p_keywords: product.keywords,
+    p_target_audience: product.targetAudience,
+    p_category: product.category,
+    p_tone: product.tone,
   });
 
   if (error || !data) {

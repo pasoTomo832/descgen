@@ -7,5 +7,5 @@ export default async function LoginPage({
 }) {
   const { confirmation, next } = await searchParams;
   return <CredentialsForm mode="login" checkConfirmation={confirmation === "check"}
-    destination={next === "/generate" ? "/generate" : "/"} />;
+    destination={next === "/generate" || next === "/dashboard" ? next : "/"} />;
 }

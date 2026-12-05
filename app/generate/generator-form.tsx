@@ -6,12 +6,17 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { FREE_MONTHLY_LIMIT, productLimits, templates, type TemplateId } from "@/lib/product-templates";
+import { FREE_MONTHLY_LIMIT, productLimits, templates, type ProductData, type TemplateId } from "@/lib/product-templates";
 
 const templateIds = Object.keys(templates) as TemplateId[];
 
-export function GeneratorForm({ isPro }: { isPro: boolean }) {
-  const [templateId, setTemplateId] = useState<TemplateId>("casual");
+export function GeneratorForm({ isPro, initialProduct, initialTemplate }: {
+  isPro: boolean;
+  initialProduct?: ProductData;
+  initialTemplate?: TemplateId;
+}) {
+  const templateLocked = initialTemplate && templates[initialTemplate].proOnly && !isPro;
+  const [templateId, setTemplateId] = useState<TemplateId>(initialTemplate && !templateLocked ? initialTemplate : "casual");
   const [pending, setPending] = useState(false);
   const [result, setResult] = useState<{ result: string; template: string } | null>(null);
   const [error, setError] = useState("");
@@ -84,6 +89,11 @@ export function GeneratorForm({ isPro }: { isPro: boolean }) {
           </p>
           {!isPro && <Link href="/#pro" className="text-sm font-medium text-cyan-800 underline">Upgrade to Pro</Link>}
         </div>
+        {templateLocked && (
+          <p className="text-sm text-slate-600">
+            The original template requires Pro. Your inputs are ready to use with a free template.
+          </p>
+        )}
 
         <fieldset disabled={pending} className="space-y-2">
           <legend className="mb-2 text-sm font-semibold">Template</legend>
@@ -107,16 +117,16 @@ export function GeneratorForm({ isPro }: { isPro: boolean }) {
 
         <div className="space-y-2">
           <Label htmlFor="generation-name">Product name</Label>
-          <Input id="generation-name" name="productName" maxLength={productLimits.name} placeholder="e.g. Organic Face Serum" required />
+          <Input id="generation-name" name="productName" defaultValue={initialProduct?.productName} maxLength={productLimits.name} placeholder="e.g. Organic Face Serum" required />
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-2">
             <Label htmlFor="generation-category">Category</Label>
-            <Input id="generation-category" name="category" maxLength={productLimits.category} placeholder="e.g. face serum" required />
+            <Input id="generation-category" name="category" defaultValue={initialProduct?.category} maxLength={productLimits.category} placeholder="e.g. face serum" required />
           </div>
           <div className="space-y-2">
             <Label htmlFor="generation-tone">Tone</Label>
-            <select id="generation-tone" name="tone" className="h-9 w-full rounded-lg border bg-white px-3 text-sm">
+            <select id="generation-tone" name="tone" defaultValue={initialProduct?.tone ?? "friendly"} className="h-9 w-full rounded-lg border bg-white px-3 text-sm">
               <option value="friendly">Friendly</option>
               <option value="professional">Professional</option>
               <option value="luxury">Luxury</option>
@@ -125,16 +135,16 @@ export function GeneratorForm({ isPro }: { isPro: boolean }) {
         </div>
         <div className="space-y-2">
           <Label htmlFor="generation-audience">Target audience</Label>
-          <Input id="generation-audience" name="targetAudience" maxLength={productLimits.audience} placeholder="e.g. busy professionals" required />
+          <Input id="generation-audience" name="targetAudience" defaultValue={initialProduct?.targetAudience} maxLength={productLimits.audience} placeholder="e.g. busy professionals" required />
         </div>
         <div className="space-y-2">
           <Label htmlFor="generation-features">Features · one per line</Label>
-          <Textarea id="generation-features" name="features" rows={4} maxLength={(productLimits.feature + 1) * productLimits.listCount}
+          <Textarea id="generation-features" name="features" defaultValue={initialProduct?.features.join("\n")} rows={4} maxLength={(productLimits.feature + 1) * productLimits.listCount}
             placeholder={"Fragrance-free formula\nRecyclable glass bottle"} required />
         </div>
         <div className="space-y-2">
           <Label htmlFor="generation-keywords">Keywords · optional, comma-separated</Label>
-          <Input id="generation-keywords" name="keywords" maxLength={(productLimits.keyword + 2) * productLimits.listCount}
+          <Input id="generation-keywords" name="keywords" defaultValue={initialProduct?.keywords.join(", ")} maxLength={(productLimits.keyword + 2) * productLimits.listCount}
             placeholder="e.g. vegan skincare, sensitive skin" />
         </div>
         {error && <p role="alert" className="text-sm text-red-700">{error}</p>}

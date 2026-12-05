@@ -32,6 +32,7 @@ export function AuthNavigation() {
         <Link href="/blog">Blog</Link>
         {account && (
           <>
+            <Link href="/dashboard">History</Link>
             <span className="max-w-48 truncate text-slate-600" title={account}>{account}</span>
             <button type="button" onClick={logOut} className="cursor-pointer font-medium">Log out</button>
           </>

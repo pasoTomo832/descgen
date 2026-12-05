@@ -10,7 +10,7 @@ import { createClient } from "@/lib/supabase/client";
 export function CredentialsForm({ mode, checkConfirmation = false, destination = "/" }: {
   mode: "login" | "signup";
   checkConfirmation?: boolean;
-  destination?: "/" | "/generate";
+  destination?: "/" | "/generate" | "/dashboard";
 }) {
   const signup = mode === "signup";
   const title = signup ? "Sign up" : "Log in";
