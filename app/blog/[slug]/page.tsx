@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { PRO_MONTHLY_PRICE } from "@/lib/pricing";
 import { Button } from "@/components/ui/button";
 
 interface ArticleData {
@@ -17,7 +18,7 @@ const articles: Record<string, ArticleData> = {
       "## What to Look for in an AI Description Generator",
       "When choosing a tool, consider these factors: SEO optimization, category coverage, tone customization, and ease of use. The best tools integrate seamlessly with your Shopify workflow.",
       "## Top Features of descgen",
-      "descgen offers 20+ product categories, formal and casual tone options, and built-in SEO keyword suggestions. With a 7-day free trial, you can test it risk-free before committing to the $39/month plan.",
+      `descgen offers 20+ product categories, formal and casual tone options, and built-in SEO keyword suggestions. With a 7-day free trial, you can test it risk-free before committing to the ${PRO_MONTHLY_PRICE}/month plan.`,
       "## Why AI-Generated Descriptions Boost Sales",
       "AI-generated descriptions are optimized for search engines and written to convert. They include relevant keywords naturally, improving your store's visibility on Google.",
       "## Get Started Today",
@@ -62,7 +63,7 @@ const articles: Record<string, ArticleData> = {
       "## Benefits of Automation",
       "Save 5-10 minutes per product. For a store with 100 products, that is 8+ hours of work eliminated. Plus, every description is consistent in quality and SEO optimization.",
       "## Start Automating Today",
-      "descgen generates unlimited descriptions for $39/month. Start your free trial and automate your product descriptions.",
+      `descgen generates unlimited descriptions for ${PRO_MONTHLY_PRICE}/month. Start your free trial and automate your product descriptions.`,
     ],
   },
   "seo-optimized-product-descriptions-shopify": {
@@ -86,9 +87,9 @@ const articles: Record<string, ArticleData> = {
       "## Free Tools: The Limitations",
       "Most free tools have strict usage limits, generic templates, and no SEO optimization. They are fine for testing but not for scaling.",
       "## Paid Tools: What You Get",
-      "Paid tools like descgen offer unlimited generation, 20+ categories, SEO keywords, and consistent quality. At $39/month, the ROI is immediate for stores with 10+ products.",
+      `Paid tools like descgen offer unlimited generation, 20+ categories, SEO keywords, and consistent quality. At ${PRO_MONTHLY_PRICE}/month, the ROI is immediate for stores with 10+ products.`,
       "## The 7-Day Free Trial Advantage",
-      "descgen offers a full-featured 7-day free trial. Test every feature before paying. No credit card required to start.",
+      "descgen offers a full-featured 7-day free trial. Test every feature before paying. Stripe Checkout asks for a payment method to start the trial.",
     ],
   },
   "bulk-generate-product-descriptions-shopify": {

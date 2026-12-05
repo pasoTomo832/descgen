@@ -1,11 +1,12 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
 
-export async function POST() {
+export async function POST(request: Request) {
   try {
     const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
       apiVersion: "2026-11-18.endive",
     });
+    const appUrl = process.env.NEXT_PUBLIC_APP_URL || new URL(request.url).origin;
     const session = await stripe.checkout.sessions.create({
       mode: "subscription",
       line_items: [
@@ -14,8 +15,9 @@ export async function POST() {
           quantity: 1,
         },
       ],
-      success_url: `${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}/success?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}/`,
+      subscription_data: { trial_period_days: 7 },
+      success_url: new URL("/checkout/success", appUrl).href + "?session_id={CHECKOUT_SESSION_ID}",
+      cancel_url: new URL("/checkout/cancel", appUrl).href,
     });
 
     return NextResponse.json({ sessionId: session.id, url: session.url });

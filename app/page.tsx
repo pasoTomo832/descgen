@@ -16,6 +16,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { generateDescription, generateSEOKeywords, categories } from "@/lib/generator";
 import { Wand2, Copy, Check, Sparkles, Tag } from "lucide-react";
+import { PRO_MONTHLY_PRICE } from "@/lib/pricing";
 
 export default function Home() {
   const [productName, setProductName] = useState("");
@@ -28,6 +29,23 @@ export default function Home() {
   const [keywords, setKeywords] = useState<string[]>([]);
   const [copied, setCopied] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [checkoutPending, setCheckoutPending] = useState(false);
+  const [checkoutError, setCheckoutError] = useState("");
+
+  const handleCheckout = async () => {
+    setCheckoutPending(true);
+    setCheckoutError("");
+    try {
+      const response = await fetch("/api/checkout", { method: "POST" });
+      if (!response.ok) throw new Error("Checkout request failed");
+      const { url } = await response.json();
+      if (typeof url !== "string" || !url) throw new Error("Checkout URL missing");
+      window.location.assign(url);
+    } catch {
+      setCheckoutError("Couldn't open Stripe Checkout. Please try again.");
+      setCheckoutPending(false);
+    }
+  };
 
   const handleGenerate = () => {
     if (!productName.trim()) return;
@@ -65,7 +83,7 @@ export default function Home() {
           No writing skills needed. Start your free trial today.
         </p>
         <div className="mt-6 flex justify-center gap-4 text-sm opacity-80">
-          <span>$39/month after 7-day free trial</span>
+          <span>{PRO_MONTHLY_PRICE}/month after 7-day free trial</span>
           <span>|</span>
           <span>Cancel anytime</span>
         </div>
@@ -265,7 +283,7 @@ export default function Home() {
             <CardHeader className="text-center">
               <CardTitle className="text-2xl">Pro Plan</CardTitle>
               <div className="text-4xl font-bold text-cyan-700">
-                $39<span className="text-lg font-normal text-slate-500">/month</span>
+                {PRO_MONTHLY_PRICE}<span className="text-lg font-normal text-slate-500">/month</span>
               </div>
             </CardHeader>
             <CardContent className="space-y-3">
@@ -282,9 +300,14 @@ export default function Home() {
                   {item}
                 </div>
               ))}
-              <Button className="w-full mt-4 bg-gradient-to-r from-cyan-600 to-blue-700">
-                Start Free Trial
+              <Button
+                className="w-full mt-4 bg-gradient-to-r from-cyan-600 to-blue-700"
+                disabled={checkoutPending}
+                onClick={handleCheckout}
+              >
+                {checkoutPending ? "Opening Checkout…" : "Start Free Trial"}
               </Button>
+              {checkoutError && <p role="alert" className="text-sm text-red-700">{checkoutError}</p>}
             </CardContent>
           </Card>
         </div>
