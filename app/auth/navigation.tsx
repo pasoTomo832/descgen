@@ -28,6 +28,7 @@ export function AuthNavigation() {
     <header className="border-b bg-white">
       <nav aria-label="Main navigation" className="mx-auto flex max-w-4xl flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3 text-sm">
         <Link href="/" className="mr-auto font-bold text-cyan-700">descgen</Link>
+        <Link href="/generate">Generate</Link>
         <Link href="/blog">Blog</Link>
         {account && (
           <>

@@ -3,8 +3,9 @@ import { CredentialsForm } from "@/app/auth/credentials-form";
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ confirmation?: string }>;
+  searchParams: Promise<{ confirmation?: string; next?: string }>;
 }) {
-  const { confirmation } = await searchParams;
-  return <CredentialsForm mode="login" checkConfirmation={confirmation === "check"} />;
+  const { confirmation, next } = await searchParams;
+  return <CredentialsForm mode="login" checkConfirmation={confirmation === "check"}
+    destination={next === "/generate" ? "/generate" : "/"} />;
 }

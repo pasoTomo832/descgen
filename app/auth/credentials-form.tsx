@@ -7,9 +7,10 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { createClient } from "@/lib/supabase/client";
 
-export function CredentialsForm({ mode, checkConfirmation = false }: {
+export function CredentialsForm({ mode, checkConfirmation = false, destination = "/" }: {
   mode: "login" | "signup";
   checkConfirmation?: boolean;
+  destination?: "/" | "/generate";
 }) {
   const signup = mode === "signup";
   const title = signup ? "Sign up" : "Log in";
@@ -39,7 +40,7 @@ export function CredentialsForm({ mode, checkConfirmation = false }: {
       if (result.error) {
         setError(result.error.message);
       } else if (result.data.session) {
-        window.location.assign("/");
+        window.location.assign(destination);
       } else if (signup) {
         setConfirmationSent(true);
       }

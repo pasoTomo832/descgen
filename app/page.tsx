@@ -2,33 +2,12 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
+import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { Badge } from "@/components/ui/badge";
-import { generateDescription, generateSEOKeywords, categories } from "@/lib/generator";
-import { Wand2, Copy, Check, Sparkles, Tag } from "lucide-react";
+import { Check } from "lucide-react";
 import { PRO_MONTHLY_PRICE } from "@/lib/pricing";
 
 export default function Home() {
-  const [productName, setProductName] = useState("");
-  const [category, setCategory] = useState("clothing");
-  const [tone, setTone] = useState<"formal" | "casual">("formal");
-  const [material, setMaterial] = useState("");
-  const [feature1, setFeature1] = useState("");
-  const [feature2, setFeature2] = useState("");
-  const [generated, setGenerated] = useState("");
-  const [keywords, setKeywords] = useState<string[]>([]);
-  const [copied, setCopied] = useState(false);
-  const [loading, setLoading] = useState(false);
   const [checkoutPending, setCheckoutPending] = useState(false);
   const [checkoutError, setCheckoutError] = useState("");
 
@@ -51,204 +30,23 @@ export default function Home() {
     }
   };
 
-  const handleGenerate = () => {
-    if (!productName.trim()) return;
-    setLoading(true);
-    setTimeout(() => {
-      const desc = generateDescription({
-        productName,
-        category,
-        tone,
-        material: material || undefined,
-        feature1: feature1 || undefined,
-        feature2: feature2 || undefined,
-      });
-      const seo = generateSEOKeywords(productName, category);
-      setGenerated(desc);
-      setKeywords(seo);
-      setLoading(false);
-    }, 600);
-  };
-
-  const handleCopy = () => {
-    navigator.clipboard.writeText(generated);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
   return (
     <main className="min-h-screen bg-gradient-to-b from-slate-50 to-slate-100">
       <section className="py-16 px-4 text-center bg-gradient-to-r from-cyan-600 to-blue-700 text-white">
         <h1 className="text-4xl md:text-5xl font-bold mb-4">
-          AI Product Description Generator for Shopify
+          Product Description Generator for Shopify
         </h1>
         <p className="text-lg md:text-xl opacity-90 max-w-2xl mx-auto">
-          Generate SEO-optimized product descriptions in seconds. 
-          No writing skills needed. Start your free trial today.
+          Turn your product details into descriptions you can preview and copy.
         </p>
+        <Link href="/generate" className="mt-6 inline-flex rounded-lg bg-white px-5 py-3 font-semibold text-cyan-800 hover:bg-cyan-50">
+          Generate a description
+        </Link>
         <div className="mt-6 flex justify-center gap-4 text-sm opacity-80">
           <span>{PRO_MONTHLY_PRICE}/month after 7-day free trial</span>
           <span>|</span>
           <span>Cancel anytime</span>
         </div>
-      </section>
-
-      <section className="py-12 px-4 max-w-4xl mx-auto">
-        <Card className="shadow-lg">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-xl">
-              <Wand2 className="w-5 h-5 text-cyan-600" />
-              Generate Your Product Description
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <Label htmlFor="productName">Product Name *</Label>
-                <Input
-                  id="productName"
-                  placeholder="e.g. Vintage Leather Crossbody Bag"
-                  value={productName}
-                  onChange={(e: React.ChangeEvent<HTMLInputElement>) => setProductName(e.target.value)}
-                />
-              </div>
-              <div className="space-y-2">
-                <Label>Category *</Label>
-                <Select value={category} onValueChange={(value) => { if (value !== null) setCategory(value); }}>
-                  <SelectTrigger>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {categories.map((cat: { value: string; label: string }) => (
-                      <SelectItem key={cat.value} value={cat.value}>
-                        {cat.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <Label>Tone *</Label>
-                <Select
-                  value={tone}
-                  onValueChange={(value) => { if (value === "formal" || value === "casual") setTone(value); }}
-                >
-                  <SelectTrigger>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="formal">Formal / Professional</SelectItem>
-                    <SelectItem value="casual">Casual / Friendly</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="material">Material (optional)</Label>
-                <Input
-                  id="material"
-                  placeholder="e.g. genuine leather, organic cotton"
-                  value={material}
-                  onChange={(e: React.ChangeEvent<HTMLInputElement>) => setMaterial(e.target.value)}
-                />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <Label htmlFor="feature1">Key Feature 1 (optional)</Label>
-                <Input
-                  id="feature1"
-                  placeholder="e.g. adjustable strap"
-                  value={feature1}
-                  onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFeature1(e.target.value)}
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="feature2">Key Feature 2 (optional)</Label>
-                <Input
-                  id="feature2"
-                  placeholder="e.g. multiple compartments"
-                  value={feature2}
-                  onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFeature2(e.target.value)}
-                />
-              </div>
-            </div>
-
-            <Button
-              onClick={handleGenerate}
-              disabled={!productName.trim() || loading}
-              className="w-full bg-gradient-to-r from-cyan-600 to-blue-700 hover:from-cyan-700 hover:to-blue-800"
-              size="lg"
-            >
-              {loading ? (
-                <>
-                  <Sparkles className="w-4 h-4 mr-2 animate-spin" />
-                  Generating...
-                </>
-              ) : (
-                <>
-                  <Wand2 className="w-4 h-4 mr-2" />
-                  Generate Description
-                </>
-              )}
-            </Button>
-          </CardContent>
-        </Card>
-
-        {generated && (
-          <Card className="mt-6 shadow-lg border-cyan-200">
-            <CardHeader>
-              <CardTitle className="flex items-center justify-between text-lg">
-                <span className="flex items-center gap-2">
-                  <Sparkles className="w-5 h-5 text-cyan-600" />
-                  Generated Description
-                </span>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={handleCopy}
-                  className="flex items-center gap-1"
-                >
-                  {copied ? (
-                    <><Check className="w-4 h-4" /> Copied</>
-                  ) : (
-                    <><Copy className="w-4 h-4" /> Copy</>
-                  )}
-                </Button>
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <Textarea
-                value={generated}
-                readOnly
-                className="min-h-[120px] resize-none bg-slate-50"
-              />
-              <div>
-                <div className="flex items-center gap-2 mb-2 text-sm font-medium text-slate-700">
-                  <Tag className="w-4 h-4" />
-                  Suggested SEO Keywords
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {keywords.map((kw) => (
-                    <Badge
-                      key={kw}
-                      variant="secondary"
-                      className="cursor-pointer hover:bg-cyan-100"
-                      onClick={() => {
-                        navigator.clipboard.writeText(kw);
-                      }}
-                    >
-                      {kw}
-                    </Badge>
-                  ))}
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        )}
       </section>
 
       <section className="py-12 px-4 bg-white">
@@ -262,12 +60,12 @@ export default function Home() {
             {
               icon: "🎯",
               title: "SEO Optimized",
-              desc: "Every description is crafted with search engines in mind. Rank higher on Google.",
+              desc: "Use the SEO template to include your product and search keywords in a structured description."
             },
             {
               icon: "🎨",
-              title: "20+ Categories",
-              desc: "From clothing to electronics, beauty to furniture. Covers every Shopify niche.",
+              title: "Any Product Category",
+              desc: "Enter the category, features, and audience that fit your product.",
             },
           ].map((f) => (
             <Card key={f.title} className="text-center">
@@ -281,7 +79,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-12 px-4 bg-slate-50">
+      <section id="pro" className="py-12 px-4 bg-slate-50">
         <div className="max-w-md mx-auto">
           <Card className="border-2 border-cyan-500 shadow-xl">
             <CardHeader className="text-center">
@@ -293,9 +91,9 @@ export default function Home() {
             <CardContent className="space-y-3">
               {[
                 "Unlimited description generation",
-                "20+ product categories",
-                "Formal & casual tone options",
-                "SEO keyword suggestions",
+                "Five description templates",
+                "Friendly, professional, and luxury tones",
+                "SEO template with your keywords",
                 "7-day free trial",
                 "Cancel anytime",
               ].map((item) => (
