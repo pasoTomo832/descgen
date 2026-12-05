@@ -109,16 +109,16 @@ export default function Home() {
               >
                 {checkoutPending ? "Opening Checkout…" : "Start Free Trial"}
               </Button>
+              <p className="text-center text-sm text-slate-600">
+                Review the <Link href="/terms" className="underline">Terms of Service</Link> and{" "}
+                <Link href="/privacy" className="underline">Privacy Policy</Link> before starting a trial.
+              </p>
               {checkoutError && <p role="alert" className="text-sm text-red-700">{checkoutError}</p>}
             </CardContent>
           </Card>
         </div>
       </section>
 
-      <footer className="py-8 px-4 text-center text-sm text-slate-500 bg-slate-100">
-        <p>&copy; 2026 descgen. All rights reserved.</p>
-        <p className="mt-1">Made for Shopify store owners worldwide.</p>
-      </footer>
     </main>
   );
 }

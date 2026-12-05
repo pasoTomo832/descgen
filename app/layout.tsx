@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import Link from "next/link";
 import { AuthNavigation } from "@/app/auth/navigation";
 import { SITE_URL, SOCIAL_IMAGE } from "@/lib/site-metadata";
 import "./globals.css";
@@ -45,6 +46,14 @@ export default function RootLayout({
       <body className={inter.className}>
         <AuthNavigation />
         {children}
+        <footer className="bg-slate-100 px-4 py-8 text-center text-sm text-slate-600">
+          <p>&copy; 2026 descgen. Built by BlackTomato.</p>
+          <nav aria-label="Legal" className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-2">
+            <Link href="/privacy" className="underline underline-offset-2">Privacy</Link>
+            <Link href="/terms" className="underline underline-offset-2">Terms</Link>
+            <Link href="/legal" className="underline underline-offset-2">Legal</Link>
+          </nav>
+        </footer>
       </body>
     </html>
   );

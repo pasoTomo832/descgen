@@ -77,6 +77,12 @@ export function CredentialsForm({ mode, checkConfirmation = false, destination =
         </div>
         {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
         {confirmationSent && <p role="status">Check your email to confirm your account.</p>}
+        {signup && (
+          <p className="text-sm text-slate-600">
+            Review the <Link href="/terms" className="underline">Terms of Service</Link> and{" "}
+            <Link href="/privacy" className="underline">Privacy Policy</Link> before signing up.
+          </p>
+        )}
         <Button className="w-full" type="submit" disabled={pending}>
           {pending ? "Please wait…" : title}
         </Button>

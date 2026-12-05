@@ -1,7 +1,8 @@
 import { MetadataRoute } from "next";
+import { LEGAL_LAST_UPDATED, SITE_URL } from "@/lib/site-metadata";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://descgen-neon.vercel.app";
+  const baseUrl = SITE_URL;
   const slugs = [
     "best-ai-product-description-generator-shopify",
     "how-to-write-shopify-product-descriptions",
@@ -18,6 +19,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: baseUrl, lastModified: new Date(), changeFrequency: "weekly", priority: 1 },
     { url: `${baseUrl}/blog`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${baseUrl}/privacy`, lastModified: LEGAL_LAST_UPDATED },
+    { url: `${baseUrl}/terms`, lastModified: LEGAL_LAST_UPDATED },
+    { url: `${baseUrl}/legal`, lastModified: LEGAL_LAST_UPDATED },
     ...slugs.map((slug) => ({
       url: `${baseUrl}/blog/${slug}`,
       lastModified: new Date(),
