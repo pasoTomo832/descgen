@@ -1,7 +1,7 @@
 import { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://descgen.vercel.app";
+  const baseUrl = "https://descgen-neon.vercel.app";
   const slugs = [
     "best-ai-product-description-generator-shopify",
     "how-to-write-shopify-product-descriptions",

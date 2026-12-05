@@ -51,6 +51,8 @@ export async function POST(request: Request) {
     const item = subscription.items.data.find(({ price }) => price.id === process.env.STRIPE_PRICE_ID);
     if (!item) return Response.json({ received: true });
 
+    const userId = subscription.metadata.supabase_user_id ??
+      (event.type === "checkout.session.completed" ? event.data.object.client_reference_id : null);
     const customerId = typeof subscription.customer === "string"
       ? subscription.customer
       : subscription.customer.id;
@@ -58,6 +60,9 @@ export async function POST(request: Request) {
       auth: { persistSession: false, autoRefreshToken: false },
     });
     const { error } = await supabase.from("subscriptions").upsert({
+      ...(/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(userId ?? "")
+        ? { user_id: userId }
+        : {}),
       stripe_subscription_id: subscription.id,
       stripe_customer_id: customerId,
       status: subscription.status,

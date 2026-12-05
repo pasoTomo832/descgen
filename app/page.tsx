@@ -37,6 +37,10 @@ export default function Home() {
     setCheckoutError("");
     try {
       const response = await fetch("/api/checkout", { method: "POST" });
+      if (response.status === 401) {
+        window.location.assign("/login");
+        return;
+      }
       if (!response.ok) throw new Error("Checkout request failed");
       const { url } = await response.json();
       if (typeof url !== "string" || !url) throw new Error("Checkout URL missing");

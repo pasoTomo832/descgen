@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://descgen.vercel.app/sitemap.xml",
+    sitemap: "https://descgen-neon.vercel.app/sitemap.xml",
   };
 }

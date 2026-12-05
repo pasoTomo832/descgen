@@ -1,18 +1,25 @@
-import { NextRequest, NextResponse } from "next/server";
-import { supabase } from "@/lib/supabase";
+import { NextResponse } from "next/server";
+import { createClient } from "@/lib/supabase/server";
 
-export async function GET(req: NextRequest) {
-  const userId = req.headers.get("x-user-id");
-  if (!userId) {
+export async function GET() {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) {
     return NextResponse.json({ subscribed: false });
   }
 
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from("subscriptions")
-    .select("*")
-    .eq("user_id", userId)
-    .eq("status", "active")
-    .single();
+    .select("current_period_end")
+    .eq("user_id", user.id)
+    .in("status", ["active", "trialing"])
+    .order("current_period_end", { ascending: false, nullsFirst: false })
+    .limit(1)
+    .maybeSingle();
+
+  if (error) {
+    return NextResponse.json({ error: "Could not check subscription" }, { status: 500 });
+  }
 
   return NextResponse.json({
     subscribed: !!data,

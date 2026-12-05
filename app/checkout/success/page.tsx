@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Stripe from "stripe";
+import { createClient } from "@/lib/supabase/server";
 
 export default async function SuccessPage({
   searchParams,
@@ -14,7 +15,10 @@ export default async function SuccessPage({
     try {
       const stripe = new Stripe(secretKey);
       const session = await stripe.checkout.sessions.retrieve(sessionId);
-      verified = session.status === "complete" && session.mode === "subscription";
+      const supabase = await createClient();
+      const { data: { user } } = await supabase.auth.getUser();
+      verified = session.status === "complete" && session.mode === "subscription" &&
+        (!session.client_reference_id || session.client_reference_id === user?.id);
     } catch {
       // Keep the confirmation neutral if Stripe cannot verify this session.
     }
